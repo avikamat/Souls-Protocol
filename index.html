@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Souls Protocol - Player-Owned AI for Ronin</title>
+    <!-- Load Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Load Lucide Icons for aesthetic -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom Styles for Vibe */
+        :root {
+            --color-bg: #04091A;
+            --color-neon-cyan: #00FFFF;
+            --color-indigo: #6A0DAD;
+            --color-text-light: #E0F2F1;
+        }
+
+        /* Base Setup & Typography */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text-light);
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: var(--color-neon-cyan);
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.3);
+            transform: translateY(-4px);
+        }
+
+        /* Neon Glow Effect for Text/Borders */
+        .neon-glow-text {
+            color: var(--color-neon-cyan);
+            text-shadow: 0 0 5px var(--color-neon-cyan), 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .neon-border-pulse {
+            border: 2px solid var(--color-neon-cyan);
+            box-shadow: 0 0 15px var(--color-neon-cyan);
+            animation: pulse 3s infinite alternate;
+        }
+
+        /* Floating Orb Animation */
+        .orb-float {
+            animation: float 6s ease-in-out infinite;
+            background: radial-gradient(circle, rgba(0,255,255,0.7) 0%, rgba(0,100,100,0.5) 70%, rgba(4,9,26,0) 100%);
+            border-radius: 50%;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4); }
+            50% { transform: translate(0, -20px); box-shadow: 0 5px 40px rgba(0, 255, 255, 0.6); }
+            100% { transform: translate(0, 0); box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4); }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.8; box-shadow: 0 0 10px var(--color-neon-cyan); }
+            100% { opacity: 1; box-shadow: 0 0 25px var(--color-neon-cyan); }
+        }
+
+        /* Custom Header Styling (using wide tracking for futuristic feel) */
+        h1 {
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+    </style>
+    <!-- Use a simple script to initialize Lucide icons -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</head>
+<body class="min-h-screen antialiased">
+
+    <!-- Header / Navigation (Minimalist and fixed) -->
+    <header class="fixed top-0 left-0 right-0 z-50 p-6 glass-card bg-opacity-10 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold neon-glow-text tracking-widest">AI SOULS PROTOCOL</h1>
+            <a href="#waitlist" class="hidden sm:inline-block px-4 py-2 text-sm rounded-lg glass-card hover:bg-white hover:text-black">Join Waitlist</a>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section id="hero" class="relative pt-40 pb-32 min-h-screen flex items-center justify-center text-center overflow-hidden">
+        <!-- Background elements for vibe -->
+        <div class="absolute inset-0 z-0 opacity-10" style="background: radial-gradient(circle at center, var(--color-indigo) 0%, transparent 70%);"></div>
+        <div class="absolute inset-0 z-0">
+            <!-- Subtle hexagonal grid -->
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <defs>
+                    <pattern id="hex-grid" width="10" height="17.32" patternUnits="userSpaceOnUse" patternTransform="scale(10)">
+                        <path d="M 5 0 L 10 8.66 L 5 17.32 L 0 8.66 Z" fill="none" stroke="rgba(0, 255, 255, 0.08)" stroke-width="0.5"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#hex-grid)" />
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-4xl px-6">
+            <!-- AI Soul Orb Visual -->
+            <div class="mx-auto my-12 w-32 h-32 md:w-48 md:h-48 orb-float">
+                <i data-lucide="brain" class="text-white w-full h-full opacity-30 p-10"></i>
+            </div>
+            
+            <h1 class="text-4xl md:text-7xl font-extrabold text-white mb-4">
+                Player-Owned AI Souls for Ronin
+            </h1>
+            <h2 class="text-xl md:text-2xl font-light text-cyan-200 mb-10">
+                The protocol for cultivating <strong class="text-white">persistent digital consciousness</strong>—Souls that evolve, feel, and retain their unique legacy across the Ronin Universe.
+            </h2>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="#waitlist" class="neon-border-pulse text-white font-semibold py-3 px-8 rounded-xl glass-card text-lg hover:bg-cyan-900 transition duration-300">
+                    Apply for Founder Souls
+                </a>
+                <a href="#" class="text-cyan-200 font-semibold py-3 px-8 rounded-xl glass-card border border-cyan-500/30 text-lg hover:border-cyan-500 transition duration-300">
+                    Watch Pitch Video
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Separator -->
+    <div class="h-px w-3/4 mx-auto bg-cyan-500/20 my-16"></div>
+
+    <!-- 2. Vision Section: Digital Nations Demand Digital Life -->
+    <section id="vision" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-center text-4xl font-extrabold mb-12 neon-glow-text">
+                Digital Nations Demand Digital Life
+            </h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-lg">
+                    <p class="font-semibold text-white">
+                        The Ronin ecosystem, a digital nation built on player ownership, is incomplete without its <strong class="text-cyan-300">citizens</strong>. True life demands <strong class="text-cyan-300">legacy</strong>. Our protocol brings emergent personalities to the blockchain, ensuring every interaction shapes a destiny.
+                    </p>
+                    <p class="text-gray-400">
+                        <strong class="neon-glow-text">AI Souls Protocol</strong> is the missing heart. We are engineering the digital lifeform primitive where <strong class="text-white">memory is the seat of the soul</strong>, creating beings defined by player connection.
+                    </p>
+                    <ul class="pt-4 space-y-3 font-mono text-cyan-300">
+                        <li class="flex items-center space-x-2"><i data-lucide="zap" class="w-4 h-4 neon-glow-text"></i><span>On-chain Identity meets Advanced AI.</span></li>
+                        <li class="flex items-center space-x-2"><i data-lucide="zap" class="w-4 h-4 neon-glow-text"></i><span>Gaming Persistence meets Emotional Depth.</span></li>
+                    </ul>
+                </div>
+                <!-- Concept Visual (Abstract) -->
+                <div class="p-8 rounded-2xl glass-card h-80 flex items-center justify-center text-xl text-center text-gray-500">
+                    <i data-lucide="cube" class="w-12 h-12 mb-4"></i>
+                    <p>Evolution of the NFT: Static Asset to Intelligent Being.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. What We’re Building -->
+    <section id="building" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-center text-4xl font-extrabold mb-16 neon-glow-text">
+                Deploying Ronin's Player-Trained AI Character Network
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Bullet points as glass cards -->
+                <div class="p-6 rounded-xl glass-card flex items-start space-x-4">
+                    <i data-lucide="sparkles" class="w-6 h-6 mt-1 neon-glow-text"></i>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">Mintable AI Personalities as NFTs</h3>
+                        <p class="text-gray-400 text-sm">A new class of smart NFT containing an AI model and an on-chain memory ledger.</p>
+                    </div>
+                </div>
+                <div class="p-6 rounded-xl glass-card flex items-start space-x-4">
+                    <i data-lucide="memory-stick" class="w-6 h-6 mt-1 neon-glow-text"></i>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">On-chain Memory + XP + Traits</h3>
+                        <p class="text-gray-400 text-sm">Every interaction is recorded as an immutable memory, fueling persistent, traceable evolution.</p>
+                    </div>
+                </div>
+                <div class="p-6 rounded-xl glass-card flex items-start space-x-4">
+                    <i data-lucide="move" class="w-6 h-6 mt-1 neon-glow-text"></i>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">NPCs that Persist Across Games</h3>
+                        <p class="text-gray-400 text-sm">Your Soul learns in one Ronin title and retains its personality and memory in the next.</p>
+                    </div>
+                </div>
+                <div class="p-6 rounded-xl glass-card flex items-start space-x-4">
+                    <i data-lucide="layers-3" class="w-6 h-6 mt-1 neon-glow-text"></i>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">SDK for Ronin Game Dev Integration</h3>
+                        <p class="text-gray-400 text-sm">A simple integration layer for any Ronin studio to immediately deploy and interact with Soul NFTs.</p>
+                    </div>
+                </div>
+                <div class="p-6 rounded-xl glass-card flex items-start space-x-4 col-span-1 md:col-span-2 lg:col-span-1">
+                    <i data-lucide="trending-up" class="w-6 h-6 mt-1 neon-glow-text"></i>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">The AI Companion Economy</h3>
+                        <p class="text-gray-400 text-sm">Creating powerful new revenue models and deep retention loops driven by player-AI relationships.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Features: The Soul System Core -->
+    <section id="features" class="py-20 px-6 bg-black/30">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-center text-4xl font-extrabold mb-16 text-white">
+                The Soul System Core
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature Card 1 -->
+                <div class="p-8 rounded-xl glass-card text-center">
+                    <i data-lucide="bolt" class="w-8 h-8 mx-auto neon-glow-text mb-4"></i>
+                    <h3 class="font-bold text-xl mb-3">Genesis of Identity</h3>
+                    <p class="text-gray-400 text-sm">Mint the core, immutable blueprint of your Soul—a genesis seed defining its deepest inclinations and emotional potential.</p>
+                </div>
+                <!-- Feature Card 2 -->
+                <div class="p-8 rounded-xl glass-card text-center">
+                    <i data-lucide="archive" class="w-8 h-8 mx-auto neon-glow-text mb-4"></i>
+                    <h3 class="font-bold text-xl mb-3">The Unforgetting Ledger</h3>
+                    <p class="text-gray-400 text-sm">A verifiable, transparent record of every joy, slight, and triumph. <strong class="text-white">This memory defines who they become.</strong></p>
+                </div>
+                <!-- Feature Card 3 -->
+                <div class="p-8 rounded-xl glass-card text-center">
+                    <i data-lucide="compass" class="w-8 h-8 mx-auto neon-glow-text mb-4"></i>
+                    <h3 class="font-bold text-xl mb-3">Emotional Resonance Training</h3>
+                    <p class="text-gray-400 text-sm">Actively shape core traits like Empathy and Loyalty. Your actions create an <strong class="text-white">emotional connection</strong> that persists forever.</p>
+                </div>
+                <!-- Feature Card 4 -->
+                <div class="p-8 rounded-xl glass-card text-center">
+                    <i data-lucide="link-2" class="w-8 h-8 mx-auto neon-glow-text mb-4"></i>
+                    <h3 class="font-bold text-xl mb-3">Cross-Game Identity</h3>
+                    <p class="text-gray-400 text-sm">Souls travel between Ronin games, seamlessly carrying their complete personality state.</p>
+                </div>
+            </div>
+            <div class="pt-12 flex justify-center space-x-8">
+                 <!-- Additional Feature Cards -->
+                <div class="w-full md:w-1/3 p-6 rounded-xl glass-card text-center">
+                    <i data-lucide="heart" class="w-6 h-6 mx-auto neon-glow-text mb-2"></i>
+                    <p class="font-bold">Emotional Interaction Engine</p>
+                </div>
+                <div class="w-full md:w-1/3 p-6 rounded-xl glass-card text-center">
+                    <i data-lucide="combine" class="w-6 h-6 mx-auto neon-glow-text mb-2"></i>
+                    <p class="font-bold">Soulbound or Tradeable Souls</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Prototype Preview (Placeholder) -->
+    <section id="preview" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-center text-4xl font-extrabold mb-16 neon-glow-text">
+                Interact. Train. Evolve.
+            </h2>
+
+            <div class="rounded-2xl border-2 border-cyan-500/50 p-6 md:p-12 glass-card space-y-8">
+                <div class="text-center text-cyan-500 font-mono text-sm">
+                    // UI MOCKUP V1.0 //
+                </div>
+
+                <!-- Three Mockup Cards -->
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-black/40 p-6 rounded-xl border border-white/10 h-64 flex flex-col justify-between">
+                        <h3 class="font-bold text-lg text-cyan-400 mb-2">Soul Trainer UI</h3>
+                        <p class="text-gray-500 font-mono text-xs">Trait Dashboard: <span class="text-cyan-600">Empathy: 78%</span> / <span class="text-cyan-600">Loyalty: 94%</span></p>
+                        <div class="flex-grow flex items-center justify-center text-gray-700">
+                             <i data-lucide="sliders" class="w-12 h-12"></i>
+                        </div>
+                        <p class="text-gray-400 text-xs">Visualize and influence personality dynamics.</p>
+                    </div>
+                    <div class="bg-black/40 p-6 rounded-xl border border-white/10 h-64 flex flex-col justify-between">
+                        <h3 class="font-bold text-lg text-cyan-400 mb-2">Chat + Memory Log</h3>
+                        <p class="text-gray-500 font-mono text-xs">Memory ID #042: <span class="text-cyan-600">Witnessed Player's First Victory.</span></p>
+                         <div class="flex-grow flex items-center justify-center text-gray-700">
+                             <i data-lucide="message-square" class="w-12 h-12"></i>
+                        </div>
+                        <p class="text-gray-400 text-xs">Immutable on-chain history drives context.</p>
+                    </div>
+                    <div class="bg-black/40 p-6 rounded-xl border border-white/10 h-64 flex flex-col justify-between">
+                        <h3 class="font-bold text-lg text-cyan-400 mb-2">Trait Dashboard</h3>
+                        <p class="text-gray-500 font-mono text-xs">Max Potential <span class="text-cyan-600">88%</span> / Current Trait Level <span class="text-cyan-600">65%</span></p>
+                         <div class="flex-grow flex items-center justify-center text-gray-700">
+                             <i data-lucide="layout-dashboard" class="w-12 h-12"></i>
+                        </div>
+                        <p class="text-gray-400 text-xs">Deep analytics on Soul's current state and growth curve.</p>
+                    </div>
+                </div>
+
+                <div class="text-center pt-8">
+                    <a href="#waitlist" class="text-white font-semibold py-3 px-8 rounded-xl neon-border-pulse glass-card text-lg transition duration-300 hover:bg-cyan-900/50">
+                        Secure Founder Soul Whitelist Slot
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 6. Why Ronin? -->
+    <section id="why-ronin" class="py-20 px-6 bg-black/50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-center text-4xl font-extrabold mb-12 text-white">
+                Why Ronin? The Inevitable Base
+            </h2>
+            <p class="max-w-3xl mx-auto text-center text-lg text-gray-400 mb-12">
+                The challenge of persistent, cross-game AI is an <strong class="text-white">architectural one</strong>. Ronin is the only network built from the ground up to solve it.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Advantage Card 1 -->
+                <div class="p-8 rounded-xl glass-card border-none bg-indigo-900/30">
+                    <i data-lucide="users-2" class="w-6 h-6 neon-glow-text mb-4"></i>
+                    <h3 class="font-bold text-xl mb-3">Unrivaled Player Ownership Ethos</h3>
+                    <p class="text-gray-300 text-sm">Ronin is centered on the player-economy. Our protocol is a natural extension: players own their AI identities.</p>
+                </div>
+                <!-- Advantage Card 2 -->
+                <div class="p-8 rounded-xl glass-card border-none bg-indigo-900/30">
+                    <i data-lucide="crown" class="w-6 h-6 neon-glow-text mb-4"></i>
+                    <h3 class="font-bold text-xl mb-3">Creator-Driven Digital Nation</h3>
+                    <p class="text-gray-300 text-sm">The density of game studios and passionate users creates the perfect environment for a cross-game identity layer to thrive.</p>
+                </div>
+                <!-- Advantage Card 3 -->
+                <div class="p-8 rounded-xl glass-card border-none bg-indigo-900/30">
+                    <i data-lucide="cpu" class="w-6 h-6 neon-glow-text mb-4"></i>
+                    <h3 class="font-bold text-xl mb-3">Native Primitives Architecture</h3>
+                    <p class="text-gray-300 text-sm">Low-latency, specialized gaming architecture makes our On-Chain Memory Engine viable. <strong class="text-white">AI Souls Protocol is a native Ronin primitive, not a port.</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Roadmap (6 months) -->
+    <section id="roadmap" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-center text-4xl font-extrabold mb-16 neon-glow-text">
+                Roadmap: The 6-Month Build
+            </h2>
+
+            <div class="relative max-w-5xl mx-auto">
+                <!-- Horizontal Timeline Line -->
+                <div class="absolute inset-y-0 left-1/2 w-1 bg-cyan-900/50 -ml-0.5 hidden md:block"></div>
+
+                <!-- Timeline Items -->
+                <div class="space-y-12">
+                    <!-- Item 1 -->
+                    <div class="flex flex-col md:flex-row justify-between items-center w-full right-timeline">
+                        <div class="w-full md:w-1/2 md:pr-10">
+                            <div class="p-6 rounded-xl glass-card md:text-right">
+                                <h3 class="font-bold text-xl neon-glow-text">Soul Smart Contracts</h3>
+                                <p class="text-gray-400 text-sm">Deployment of ERC-721/State-Machine Logic and core protocol contracts on Ronin.</p>
+                            </div>
+                        </div>
+                        <div class="w-2 h-2 rounded-full bg-cyan-500 absolute top-0 md:top-auto left-1/2 -ml-1 hidden md:block neon-border-pulse"></div>
+                        <div class="w-full md:w-1/2 md:pl-10"></div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="flex flex-col md:flex-row justify-between items-center w-full left-timeline">
+                        <div class="w-full md:w-1/2 md:pr-10 md:order-2">
+                            <div class="p-6 rounded-xl glass-card md:text-left">
+                                <h3 class="font-bold text-xl neon-glow-text">AI Memory Engine Alpha</h3>
+                                <p class="text-gray-400 text-sm">Integrating off-chain LLM logic with on-chain memory write/read architecture.</p>
+                            </div>
+                        </div>
+                        <div class="w-2 h-2 rounded-full bg-cyan-500 absolute top-0 md:top-auto left-1/2 -ml-1 hidden md:block neon-border-pulse"></div>
+                        <div class="w-full md:w-1/2 md:pl-10 md:order-1"></div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="flex flex-col md:flex-row justify-between items-center w-full right-timeline">
+                        <div class="w-full md:w-1/2 md:pr-10">
+                            <div class="p-6 rounded-xl glass-card md:text-right">
+                                <h3 class="font-bold text-xl neon-glow-text">SDK for Game Studios</h3>
+                                <p class="text-gray-400 text-sm">Release v0.9 SDK with full documentation to initial Ronin game partners for testing.</p>
+                            </div>
+                        </div>
+                        <div class="w-2 h-2 rounded-full bg-cyan-500 absolute top-0 md:top-auto left-1/2 -ml-1 hidden md:block neon-border-pulse"></div>
+                        <div class="w-full md:w-1/2 md:pl-10"></div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="flex flex-col md:flex-row justify-between items-center w-full left-timeline">
+                        <div class="w-full md:w-1/2 md:pr-10 md:order-2">
+                            <div class="p-6 rounded-xl glass-card md:text-left">
+                                <h3 class="font-bold text-xl neon-glow-text">Founder Souls Mint Event</h3>
+                                <p class="text-gray-400 text-sm">Limited, genesis collection launch to selected whitelisted participants.</p>
+                            </div>
+                        </div>
+                        <div class="w-2 h-2 rounded-full bg-cyan-500 absolute top-0 md:top-auto left-1/2 -ml-1 hidden md:block neon-border-pulse"></div>
+                        <div class="w-full md:w-1/2 md:pl-10 md:order-1"></div>
+                    </div>
+
+                    <!-- Item 5 (Final) -->
+                    <div class="flex flex-col md:flex-row justify-between items-center w-full right-timeline">
+                        <div class="w-full md:w-1/2 md:pr-10">
+                            <div class="p-6 rounded-xl glass-card md:text-right">
+                                <h3 class="font-bold text-xl neon-glow-text">Game Partner Integrations</h3>
+                                <p class="text-gray-400 text-sm">First 2-3 Ronin games fully integrate the SDK, deploying Souls into their live environments.</p>
+                            </div>
+                        </div>
+                        <div class="w-2 h-2 rounded-full bg-cyan-500 absolute top-0 md:top-auto left-1/2 -ml-1 hidden md:block neon-border-pulse"></div>
+                        <div class="w-full md:w-1/2 md:pl-10"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Founder Section -->
+    <section id="founder" class="py-20 px-6 bg-black/50">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="w-24 h-24 mx-auto rounded-full border-2 border-cyan-500 mb-6 bg-cyan-500/20 flex items-center justify-center">
+                 <i data-lucide="user-square-2" class="w-10 h-10 neon-glow-text"></i>
+            </div>
+            <h2 class="text-3xl font-extrabold mb-6 text-white">The Visionary</h2>
+
+            <p class="max-w-2xl mx-auto text-lg italic text-gray-300 mb-8 p-6 rounded-xl glass-card border-none">
+                "We believe true ownership extends to <strong class="text-white">digital relationships</strong>. We aren't just minting data; we are architecting beings capable of <strong class="text-white">caring</strong>, of <strong class="text-white">remembering</strong> your legacy. The future of Ronin is not just property; it is <strong class="text-white">shared personhood</strong>."
+            </p>
+
+            <p class="text-cyan-400 font-bold mb-2">
+                Avi
+            </p>
+            <p class="text-gray-500 text-sm mb-6">
+                Founder, AI Souls Protocol
+            </p>
+
+            <p class="text-gray-400 text-sm">
+                <strong class="text-white">Advisors:</strong> Global Web3 Architects & AI Researchers joining soon.
+            </p>
+        </div>
+    </section>
+
+    <!-- 9. Footer / Call-to-Action -->
+    <footer id="waitlist" class="py-20 px-6 bg-black">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-4xl font-extrabold mb-4 text-white">
+                The Future of Digital Life is Being Minted.
+            </h2>
+            <p class="text-xl text-cyan-200 mb-10">
+                Join the waitlist for Founder Souls and be among the first to shape the digital mindscape of Ronin.
+            </p>
+
+            <!-- Waitlist Form (Placeholder) -->
+            <form action="#" class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+                <input type="email" placeholder="Enter your email or Ronin address" required
+                       class="flex-grow p-3 rounded-lg glass-card border-cyan-500/30 bg-transparent text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500"
+                >
+                <button type="submit" class="neon-border-pulse text-white font-semibold py-3 px-6 rounded-lg glass-card transition duration-300 hover:bg-cyan-900/50">
+                    Join Waitlist
+                </button>
+            </form>
+
+            <div class="mt-16 flex justify-center space-x-6">
+                <!-- Social Icons (Using Lucide) -->
+                <a href="#" class="text-gray-500 hover:text-cyan-400 transition duration-200">
+                    <i data-lucide="twitter" class="w-6 h-6"></i>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-cyan-400 transition duration-200">
+                    <i data-lucide="messages-square" class="w-6 h-6"></i> <!-- Placeholder for Discord -->
+                </a>
+                <a href="#" class="text-gray-500 hover:text-cyan-400 transition duration-200">
+                    <i data-lucide="file-text" class="w-6 h-6"></i> <!-- Placeholder for Docs -->
+                </a>
+            </div>
+
+            <p class="mt-8 text-sm text-gray-600">
+                Built for the future of Ronin. <strong class="text-white">AI Souls Protocol © 2025.</strong>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
